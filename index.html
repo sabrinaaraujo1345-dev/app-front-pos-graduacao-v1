@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Planejador de Sonhos Financeiros</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- Fundo estrelado decorativo (constelação de sonhos) -->
+  <div class="ceu" id="ceu"></div>
+
+  <!-- ===================== CABEÇALHO / HERO ===================== -->
+  <header class="hero">
+    <div class="hero-inner">
+      <p class="eyebrow">Planejador de Sonhos Financeiros</p>
+      <h1>Cada sonho tem um <span>rumo</span> e um <span>prazo</span>.</h1>
+      <p class="hero-sub">
+        Cadastre seus objetivos, registre o que você guarda a cada mês e acompanhe,
+        em tempo real, se o seu ritmo atual vai te levar até lá.
+      </p>
+      <button class="btn btn-primary" id="btn-abrir-form">+ Traçar novo sonho</button>
+    </div>
+  </header>
+
+  <!-- ===================== PAINEL GERAL (DASHBOARD) ===================== -->
+  <section class="painel" aria-label="Painel geral">
+    <div class="painel-grid" id="painel-grid">
+      <div class="stat-card">
+        <span class="stat-label">Sonhos ativos</span>
+        <span class="stat-valor" id="stat-ativos">—</span>
+      </div>
+      <div class="stat-card">
+        <span class="stat-label">Concluídos</span>
+        <span class="stat-valor" id="stat-concluidos">—</span>
+      </div>
+      <div class="stat-card stat-alerta">
+        <span class="stat-label">Atrasados</span>
+        <span class="stat-valor" id="stat-atrasados">—</span>
+      </div>
+      <div class="stat-card stat-destaque">
+        <span class="stat-label">Total guardado</span>
+        <span class="stat-valor" id="stat-guardado">—</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== FORM NOVO SONHO (painel retrátil) ===================== -->
+  <section class="form-panel" id="form-panel" hidden>
+    <form id="form-objetivo" class="form-sonho">
+      <h2>Novo sonho</h2>
+
+      <div class="campo">
+        <label for="input-nome">Qual é o seu sonho?</label>
+        <input type="text" id="input-nome" placeholder="Ex: Viagem para o Japão" required />
+      </div>
+
+      <div class="campo-linha">
+        <div class="campo">
+          <label for="input-valor">Valor total (R$)</label>
+          <input type="number" id="input-valor" min="1" step="0.01" placeholder="15000.00" required />
+        </div>
+        <div class="campo">
+          <label for="input-prazo">Prazo (meses)</label>
+          <input type="number" id="input-prazo" min="1" step="1" placeholder="18" required />
+        </div>
+      </div>
+
+      <div class="campo">
+        <label for="select-categoria">Categoria</label>
+        <select id="select-categoria"></select>
+      </div>
+
+      <details class="nova-categoria">
+        <summary>+ criar nova categoria</summary>
+        <div class="campo-linha campo-linha-cat">
+          <input type="text" id="cat-nome" placeholder="Nome (ex: Casamento)" />
+          <input type="text" id="cat-icone" placeholder="Ícone (ex: 💍)" maxlength="2" />
+          <input type="color" id="cat-cor" value="#e8b84b" />
+          <button type="button" class="btn btn-ghost" id="btn-add-categoria">Criar</button>
+        </div>
+      </details>
+
+      <div class="form-acoes">
+        <button type="button" class="btn btn-ghost" id="btn-cancelar-form">Cancelar</button>
+        <button type="submit" class="btn btn-primary">Registrar sonho</button>
+      </div>
+    </form>
+  </section>
+
+  <!-- ===================== FILTROS DE CATEGORIA ===================== -->
+  <section class="filtros" aria-label="Filtrar por categoria">
+    <div class="chips" id="chips-categorias">
+      <button class="chip chip-ativo" data-categoria="todas">Todos os sonhos</button>
+    </div>
+  </section>
+
+  <!-- ===================== GRID DE SONHOS ===================== -->
+  <main class="galeria" id="galeria" aria-label="Seus sonhos">
+    <p class="galeria-vazia" id="galeria-vazia" hidden>
+      Nenhum sonho por aqui ainda. Que tal traçar o primeiro?
+    </p>
+  </main>
+
+  <!-- ===================== MODAL DE DETALHES ===================== -->
+  <div class="modal-fundo" id="modal-fundo" hidden>
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modal-titulo">
+      <button class="modal-fechar" id="modal-fechar" aria-label="Fechar">✕</button>
+
+      <div id="modal-conteudo">
+        <!-- preenchido via JS -->
+      </div>
+    </div>
+  </div>
+
+  <footer class="rodape">
+    <p>Feito para o desafio Full Stack Básico · API Flask + SQLite · SPA em HTML, CSS e JS puro</p>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
